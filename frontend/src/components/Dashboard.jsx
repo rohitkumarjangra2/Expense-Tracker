@@ -6,7 +6,8 @@ import {
   AlertTriangle, 
   Plus, 
   Calendar,
-  Sparkles
+  Sparkles,
+  FileText
 } from 'lucide-react';
 import { 
   AreaChart, 
@@ -23,7 +24,7 @@ import {
 } from 'recharts';
 import { getCategoryColor } from '../utils/categories';
 
-const Dashboard = ({ stats, onAddTransactionClick, currencySymbol = '$' }) => {
+const Dashboard = ({ stats, onAddTransactionClick, onOpenReportClick, currencySymbol = '$' }) => {
   const { summary = {}, categoriesBreakdown = [], categoryChartData = [], dailyTrends = [] } = stats || {};
   
   const totalIncome = summary.totalIncome || 0;
@@ -65,9 +66,18 @@ const Dashboard = ({ stats, onAddTransactionClick, currencySymbol = '$' }) => {
           <h1>Financial Dashboard</h1>
           <p>Real-time analytics and tracking of your daily cash flows.</p>
         </div>
-        <button className="btn btn-primary" onClick={onAddTransactionClick}>
-          <Plus size={18} /> Add Transaction
-        </button>
+        <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <button 
+            className="btn btn-secondary" 
+            onClick={onOpenReportClick}
+            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--panel-border)' }}
+          >
+            <FileText size={16} /> Daily Report
+          </button>
+          <button className="btn btn-primary" onClick={onAddTransactionClick}>
+            <Plus size={18} /> Add Transaction
+          </button>
+        </div>
       </div>
 
       {/* Stats row */}

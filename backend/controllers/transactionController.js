@@ -6,7 +6,7 @@ const Budget = require('../models/Budget');
 // @access  Public
 exports.getTransactions = async (req, res) => {
   try {
-    const { type, category, search, sortBy, order } = req.query;
+    const { type, category, search, sortBy, order, date } = req.query;
     let query = {};
 
     // Filter by type
@@ -17,6 +17,20 @@ exports.getTransactions = async (req, res) => {
     // Filter by category
     if (category && category !== 'all') {
       query.category = category;
+    }
+
+    // Filter by specific date
+    if (date) {
+      const startOfDay = new Date(date);
+      startOfDay.setHours(0, 0, 0, 0);
+
+      const endOfDay = new Date(date);
+      endOfDay.setHours(23, 59, 59, 999);
+
+      query.date = {
+        $gte: startOfDay,
+        $lte: endOfDay
+      };
     }
 
     // Search keyword in title or description

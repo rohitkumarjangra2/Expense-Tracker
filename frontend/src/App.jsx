@@ -9,12 +9,14 @@ import {
   TrendingDown, 
   DollarSign,
   Plus,
-  Coins
+  Coins,
+  FileText
 } from 'lucide-react';
 import Dashboard from './components/Dashboard';
 import TransactionList from './components/TransactionList';
 import TransactionForm from './components/TransactionForm';
 import BudgetSettings from './components/BudgetSettings';
+import DailyReportModal from './components/DailyReportModal';
 
 const API_BASE_URL = 'http://localhost:5000/api';
 
@@ -37,6 +39,7 @@ const App = () => {
   // Form Modal States
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState(null);
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
   
   // Filters State for Transaction History
   const [filters, setFilters] = useState({
@@ -247,6 +250,7 @@ const App = () => {
           <Dashboard 
             stats={stats} 
             onAddTransactionClick={handleAddClick}
+            onOpenReportClick={() => setIsReportModalOpen(true)}
             currencySymbol={currency}
           />
         );
@@ -311,6 +315,21 @@ const App = () => {
             <Sliders size={18} />
             <span>Budgets</span>
           </li>
+
+          <li 
+            className="nav-item"
+            style={{ 
+              marginTop: '1.25rem', 
+              border: '1px dashed var(--panel-border)', 
+              borderRadius: '10px', 
+              background: 'rgba(99, 102, 241, 0.04)',
+              color: 'var(--color-primary)'
+            }}
+            onClick={() => setIsReportModalOpen(true)}
+          >
+            <FileText size={18} style={{ color: 'var(--color-primary)' }} />
+            <span style={{ fontWeight: 600 }}>Daily Report</span>
+          </li>
         </nav>
 
         {/* Currency Preference panel */}
@@ -368,6 +387,14 @@ const App = () => {
         }}
         onSubmit={editingTransaction ? handleUpdateTransaction : handleAddTransaction}
         initialData={editingTransaction}
+      />
+
+      {/* Daily Expense Report PDF Modal Dialog */}
+      <DailyReportModal
+        isOpen={isReportModalOpen}
+        onClose={() => setIsReportModalOpen(false)}
+        currencySymbol={currency}
+        apiBaseUrl={API_BASE_URL}
       />
     </div>
   );
